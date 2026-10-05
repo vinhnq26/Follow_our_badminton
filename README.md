@@ -33,6 +33,8 @@ npm run dev
 
 Mở `http://localhost:5173`. Dữ liệu lịch, thu chi, điểm danh và thành viên được đọc/ghi qua Supabase nên các thiết bị khác có thể xem cùng một dữ liệu.
 
+Trang công khai hiển thị số phiên/tab đang online bằng Supabase Realtime Presence. Đây là số realtime gần đúng: một người mở nhiều tab có thể được tính nhiều lần và việc rời trang có thể cập nhật trễ trong thời gian ngắn khi mạng bị gián đoạn.
+
 ## Tính năng chính
 
 - Trang thành viên: trận sắp tới, ngày giờ, địa điểm/số sân, địa chỉ và breakdown tiền sân/nước/cầu/khác.

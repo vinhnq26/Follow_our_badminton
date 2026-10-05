@@ -49,6 +49,7 @@ import {
 } from "./reportExport";
 import { buildPaymentEmailDraft, paymentEmailGmailUrl } from "./paymentEmail";
 import { hasSupabaseConfig, supabase } from "./lib/supabase";
+import { useOnlinePresence } from "./hooks/useOnlinePresence";
 import {
 	addMemberRemote,
 	archiveMemberRemote,
@@ -135,6 +136,7 @@ function App() {
 	const [dataLoading, setDataLoading] = useState(hasSupabaseConfig);
 	const [dataError, setDataError] = useState("");
 	const [mobileMenu, setMobileMenu] = useState(false);
+	const onlinePresence = useOnlinePresence();
 
 	const refreshData = async (showLoading = false) => {
 		if (showLoading) setDataLoading(true);
@@ -299,6 +301,7 @@ function App() {
 			navigate={navigate}
 			matches={matches}
 			members={members}
+			onlinePresence={onlinePresence}
 			mobileMenu={mobileMenu}
 			setMobileMenu={setMobileMenu}
 		/>
@@ -357,6 +360,7 @@ function PublicShell({
 	navigate,
 	matches,
 	members,
+	onlinePresence,
 	mobileMenu,
 	setMobileMenu,
 }: {
@@ -364,6 +368,7 @@ function PublicShell({
 	navigate: (path: string) => void;
 	matches: Match[];
 	members: Member[];
+	onlinePresence: ReturnType<typeof useOnlinePresence>;
 	mobileMenu: boolean;
 	setMobileMenu: (value: boolean) => void;
 }) {
@@ -406,7 +411,12 @@ function PublicShell({
 			{path === "/history" ? (
 				<HistoryPage matches={matches} members={members} />
 			) : (
-				<HomePage matches={matches} members={members} navigate={navigate} />
+				<HomePage
+					matches={matches}
+					members={members}
+					onlinePresence={onlinePresence}
+					navigate={navigate}
+				/>
 			)}
 			<footer className="site-footer">
 				<div className="container footer-inner">
@@ -424,10 +434,12 @@ function PublicShell({
 function HomePage({
 	matches,
 	members,
+	onlinePresence,
 	navigate,
 }: {
 	matches: Match[];
 	members: Member[];
+	onlinePresence: ReturnType<typeof useOnlinePresence>;
 	navigate: (path: string) => void;
 }) {
 	const upcoming = [...matches]
@@ -454,7 +466,22 @@ function HomePage({
 					<div className="hero-copy">
 						<div className="hero-group-meta">
 							<div style={{ letterSpacing: 1 }} className="eyebrow">
-								<span className="pulse-dot" /> {GROUP_PROFILE.name.toUpperCase()} · LỊCH LINH HOẠT
+								<span className="eyebrow-label">
+									<span className="pulse-dot" /> {GROUP_PROFILE.name.toUpperCase()} · LỊCH LINH HOẠT
+								</span>
+								{onlinePresence.status === "ready" && onlinePresence.count !== null ? (
+									<span
+										className="online-presence"
+										aria-live="polite"
+										title="Số tab đang kết nối realtime"
+									>
+										<span className="online-presence-signal" aria-hidden="true">
+											<span />
+										</span>
+										<span className="online-presence-live">LIVE</span>
+										<span>{onlinePresence.count} người online</span>
+									</span>
+								) : null}
 							</div>
 							<div className="hero-address">
 								<MapPin size={13} /> {GROUP_PROFILE.address}

@@ -158,6 +158,93 @@ textarea:focus-visible {
 	letter-spacing: 0.16em;
 	font-weight: 850;
 }
+.eyebrow-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+.online-presence {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 10px 6px 7px;
+	margin-left: 2px;
+	overflow: hidden;
+	color: #075d50;
+	background: linear-gradient(135deg, #e6f8ef 0%, #d4f2e7 100%);
+	border: 1px solid rgba(22, 143, 120, 0.24);
+	border-radius: 999px;
+	box-shadow: 0 5px 14px rgba(22, 143, 120, 0.12);
+	font-size: 9px;
+	letter-spacing: 0.08em;
+	line-height: 1;
+	white-space: nowrap;
+	vertical-align: middle;
+}
+.online-presence::after {
+	position: absolute;
+	inset: 0;
+	content: "";
+	background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.68) 50%, transparent 65%);
+	transform: translateX(-120%);
+	animation: presence-shimmer 3.8s ease-in-out infinite;
+	pointer-events: none;
+}
+.online-presence-signal {
+	position: relative;
+	display: inline-grid;
+	place-items: center;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: rgba(22, 143, 120, 0.14);
+}
+.online-presence-signal::before,
+.online-presence-signal span {
+	position: absolute;
+	width: 5px;
+	height: 5px;
+	content: "";
+	border-radius: 50%;
+	background: var(--teal);
+}
+.online-presence-signal::before {
+	animation: presence-pulse 1.8s ease-out infinite;
+}
+.online-presence-live {
+	color: var(--teal);
+	font-size: 8px;
+	font-weight: 900;
+	letter-spacing: 0.1em;
+}
+@keyframes presence-pulse {
+	0%,
+	100% {
+		opacity: 0.35;
+		transform: scale(1);
+	}
+	50% {
+		opacity: 0;
+		transform: scale(2.2);
+	}
+}
+@keyframes presence-shimmer {
+	0%,
+	60%,
+	100% {
+		transform: translateX(-120%);
+	}
+	78% {
+		transform: translateX(120%);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.online-presence::after,
+	.online-presence-signal::before {
+		animation: none;
+	}
+}
 .pulse-dot,
 .status-dot {
 	width: 7px;
@@ -1967,6 +2054,25 @@ h2 em {
 	}
 	.hero-group-meta {
 		display: block;
+	}
+	.eyebrow {
+		display: block;
+		max-width: 100%;
+		line-height: 1.55;
+	}
+	.eyebrow-label {
+		display: inline;
+	}
+	.eyebrow-label .pulse-dot {
+		display: inline-block;
+		margin-right: 8px;
+		vertical-align: middle;
+	}
+	.online-presence {
+		display: flex;
+		width: max-content;
+		max-width: 100%;
+		margin-top: 9px;
 	}
 	.hero-address {
 		display: flex;
