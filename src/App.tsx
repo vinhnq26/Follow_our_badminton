@@ -452,10 +452,25 @@ function HomePage({
 			<section className="hero-section" style={{ letterSpacing: 1 }}>
 				<div className="hero-grid container">
 					<div className="hero-copy">
-						<div style={{ letterSpacing: 1 }} className="eyebrow">
-							<span className="pulse-dot" /> {GROUP_PROFILE.name.toUpperCase()}{" "}
-							· LỊCH LINH HOẠT
+						<div className="hero-group-meta">
+							<div style={{ letterSpacing: 1 }} className="eyebrow">
+								<span className="pulse-dot" /> {GROUP_PROFILE.name.toUpperCase()} · LỊCH LINH HOẠT
+							</div>
+							<div className="hero-address">
+								<MapPin size={13} /> {GROUP_PROFILE.address}
+							</div>
 						</div>
+						{upcoming ? (
+							<div className="hero-next-match">
+								<div className="hero-next-label">
+									<span className="status-dot" /> LỊCH ĐÁNH SẮP TỚI
+								</div>
+								<strong className="hero-next-date">{formatDate(upcoming.startsAt)}</strong>
+								<span className="hero-next-time">
+									{formatTime(upcoming.startsAt)} · {upcoming.venue}
+								</span>
+							</div>
+						) : null}
 						<h1 style={{ letterSpacing: 1 }}>
 							{/* Chơi hết mình.
 							<br /> */}

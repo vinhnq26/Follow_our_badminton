@@ -178,6 +178,42 @@ h2 em {
 	color: var(--teal);
 	font-style: normal;
 }
+.hero-group-meta {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+.hero-address {
+	display: none;
+	align-items: center;
+	gap: 5px;
+	min-width: 0;
+	color: var(--muted);
+	font-size: 11px;
+	white-space: nowrap;
+}
+@keyframes hero-next-wiggle {
+	0%,
+	72%,
+	100% {
+		transform: translateX(0) rotate(0);
+	}
+	76% {
+		transform: translateX(-1px) rotate(-0.7deg);
+	}
+	80% {
+		transform: translateX(1px) rotate(0.7deg);
+	}
+	84% {
+		transform: translateX(-0.5px) rotate(-0.35deg);
+	}
+	88% {
+		transform: translateX(0) rotate(0);
+	}
+}
+.hero-next-match {
+	display: none;
+}
 .hero-lede {
 	max-width: 540px;
 	color: var(--muted);
@@ -1927,7 +1963,60 @@ h2 em {
 		margin-left: 0;
 	}
 	.hero-section {
-		padding: 62px 0;
+		padding: 36px 0 58px;
+	}
+	.hero-group-meta {
+		display: block;
+	}
+	.hero-address {
+		display: flex;
+		max-width: 100%;
+		margin-top: 7px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.hero-next-match {
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+		padding: 15px 17px;
+		margin-top: 22px;
+		color: #fff;
+		background: #17362f;
+		border-radius: 13px;
+		box-shadow: 0 9px 20px rgba(23, 54, 47, 0.14);
+	}
+	.hero-next-label {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 10px;
+		letter-spacing: 0.12em;
+		font-weight: 850;
+	}
+	.hero-next-match strong {
+		margin-top: 4px;
+		font-size: 19px;
+	}
+	.hero-next-match > span {
+		color: #b5cbc4;
+		font-size: 13px;
+	}
+	.hero-next-date,
+	.hero-next-time {
+		transform-origin: left center;
+		animation: hero-next-wiggle 3.2s ease-in-out infinite;
+	}
+	.hero-next-date {
+		color: var(--lime);
+		text-shadow: 0 0 14px rgba(185, 221, 47, 0.24);
+	}
+	.hero-next-time {
+		color: #e4f3a8;
+		font-weight: 750;
+	}
+	.hero-next-time {
+		animation-delay: 0.15s;
 	}
 	.hero-copy h1 {
 		font-size: 50px;
@@ -2145,14 +2234,22 @@ h2 em {
 		gap: 0;
 	}
 	.finance-input-row {
-		grid-template-columns: 1fr 105px 25px;
+		grid-template-columns: minmax(0, 1fr) 25px;
 	}
 	.finance-input-row select {
 		grid-row: 2;
-		grid-column: 1 / 3;
+		grid-column: 1;
 	}
 	.finance-input-row input:first-child {
-		grid-column: 1 / 3;
+		grid-column: 1 / -1;
+	}
+	.finance-input-row .amount-input {
+		grid-column: 1;
+		min-width: 0;
+	}
+	.finance-input-row .remove-row {
+		grid-column: 2;
+		grid-row: 2;
 	}
 	.report-layout {
 		gap: 12px;
