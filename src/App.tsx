@@ -50,6 +50,7 @@ import {
 import { buildPaymentEmailDraft, paymentEmailGmailUrl } from "./paymentEmail";
 import { hasSupabaseConfig, supabase } from "./lib/supabase";
 import { useOnlinePresence } from "./hooks/useOnlinePresence";
+import ScrollTopButton from "./ScrollTopButton";
 import {
 	addMemberRemote,
 	archiveMemberRemote,
@@ -427,6 +428,7 @@ function PublicShell({
 					</span>
 				</div>
 			</footer>
+			<ScrollTopButton />
 		</div>
 	);
 }
@@ -1179,6 +1181,7 @@ function AdminShell({
 				) : (
 					<AdminReports matches={matches} members={members} />
 				)}
+				<ScrollTopButton />
 			</main>
 		</div>
 	);
