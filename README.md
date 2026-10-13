@@ -24,6 +24,38 @@ VITE_SUPABASE_ANON_KEY=your-anon-public-key
 
 Không đưa service-role key vào frontend hoặc commit file `.env.local`.
 
+## Đóng gói iOS bằng Capacitor
+
+Ứng dụng có thể được đóng gói thành app iOS bằng Capacitor. Supabase vẫn chạy trên cloud; app cần kết nối Internet để đọc/ghi dữ liệu và dùng Realtime.
+
+Cài các package Capacitor tại thư mục gốc dự án:
+
+```bash
+npm install @capacitor/core @capacitor/ios
+npm install --save-dev @capacitor/cli
+```
+
+Khởi tạo native project một lần:
+
+```bash
+npx cap add ios
+```
+
+Bundle ID hiện tại là `com.vexere.followourbadminton`. Nếu chưa có file cấu hình Capacitor, tạo hoặc giữ `capacitor.config.ts` với `webDir: 'dist'`. Không cấu hình `server.url` cho bản production; app phải dùng bundle web đã build.
+
+Mỗi lần thay đổi React hoặc biến môi trường Supabase:
+
+```bash
+npm run cap:sync
+npm run cap:open
+```
+
+`npm run cap:sync` sẽ chạy `npm run build` trước rồi đồng bộ thư mục `dist/` vào dự án iOS. Các biến `VITE_SUPABASE_URL` và `VITE_SUPABASE_ANON_KEY` được Vite nhúng tại thời điểm build; sửa `.env.local` sau đó phải build/sync lại. Chỉ dùng anon key ở client, không dùng `service_role` key.
+
+Trong Xcode, chọn target ứng dụng, chọn Apple Developer Team ở **Signing & Capabilities**, rồi chạy trên Simulator hoặc iPhone. Muốn phân phối ổn định cho nhóm, nên dùng Apple Developer Program và TestFlight; tài khoản miễn phí chỉ phù hợp để thử nghiệm ngắn hạn.
+
+Đăng nhập hiện tại dùng email/mật khẩu Supabase nên chưa cần OAuth redirect hoặc custom URL scheme. Nếu sau này thêm Google/Apple OAuth, magic link hoặc password reset, cần bổ sung deep-link configuration riêng cho iOS và Supabase Auth.
+
 ## Chạy local
 
 ```bash

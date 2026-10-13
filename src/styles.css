@@ -1023,7 +1023,7 @@ h2 em {
 	z-index: 30;
 	display: grid;
 	place-items: center;
-	padding: 20px;
+	padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
 	background: rgba(11, 34, 29, 0.58);
 	backdrop-filter: blur(5px);
 }
@@ -1031,7 +1031,7 @@ h2 em {
 .editor-modal {
 	position: relative;
 	width: min(660px, 100%);
-	max-height: calc(100vh - 40px);
+	max-height: calc(100dvh - 40px);
 	overflow: auto;
 	padding: 34px;
 	background: #fff;
@@ -1136,7 +1136,7 @@ h2 em {
 }
 .admin-shell {
 	display: flex;
-	min-height: 100vh;
+	min-height: 100dvh;
 	background: #f7faf9;
 }
 .admin-sidebar {
@@ -1145,8 +1145,8 @@ h2 em {
 	display: flex;
 	flex-direction: column;
 	width: 244px;
-	height: 100vh;
-	padding: 29px 17px 21px;
+	height: 100dvh;
+	padding: 29px 17px max(21px, env(safe-area-inset-bottom));
 	color: #b8ccc5;
 	background: #15352f;
 }
@@ -1821,7 +1821,7 @@ h2 em {
 .login-shell {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	min-height: 100vh;
+	min-height: 100dvh;
 	background: #f7faf9;
 }
 .login-decoration {
@@ -2430,8 +2430,8 @@ body * {
 	display: grid;
 	place-items: center;
 	gap: 12px;
-	min-height: 100vh;
-	padding: 32px;
+	min-height: 100dvh;
+	padding: max(32px, env(safe-area-inset-top)) max(32px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(32px, env(safe-area-inset-left));
 	color: var(--muted);
 	background: #f7faf9;
 	text-align: center;
@@ -2855,7 +2855,8 @@ button:disabled {
 		bottom: 0;
 		left: 0;
 		width: min(286px, 86vw);
-		height: 100vh;
+		height: 100dvh;
+		padding-bottom: max(21px, env(safe-area-inset-bottom));
 		transform: translateX(-105%);
 		transition: transform 0.22s ease;
 		box-shadow: 18px 0 45px rgba(10, 38, 31, 0.22);
