@@ -51,6 +51,8 @@ import { buildPaymentEmailDraft, paymentEmailGmailUrl } from "./paymentEmail";
 import { hasSupabaseConfig, supabase } from "./lib/supabase";
 import { useOnlinePresence } from "./hooks/useOnlinePresence";
 import ScrollTopButton from "./ScrollTopButton";
+import NotFoundPage from "./NotFoundPage";
+import { isKnownPath, normalizePath } from "./routes";
 import {
 	addMemberRemote,
 	archiveMemberRemote,
@@ -129,7 +131,7 @@ const blankDraft = (): MatchDraft => ({
 });
 
 function App() {
-	const [path, setPath] = useState(window.location.pathname);
+	const [path, setPath] = useState(() => normalizePath(window.location.pathname));
 	const [matches, setMatches] = useState<Match[]>([]);
 	const [members, setMembers] = useState<Member[]>([]);
 	const [authed, setAuthed] = useState(false);
@@ -198,7 +200,7 @@ function App() {
 		};
 	}, []);
 	useEffect(() => {
-		const onPop = () => setPath(window.location.pathname);
+		const onPop = () => setPath(normalizePath(window.location.pathname));
 		window.addEventListener("popstate", onPop);
 		return () => window.removeEventListener("popstate", onPop);
 	}, []);
@@ -275,6 +277,7 @@ function App() {
 		setMembers((current) => current.map((item) => (item.id === id ? member : item)));
 	};
 
+	if (!isKnownPath(path)) return <NotFoundPage />;
 	if (!hasSupabaseConfig) return <SetupState />;
 	if (!authReady || dataLoading) return <LoadingState />;
 	if (dataError) return <ErrorState message={dataError} onRetry={refreshData} />;
