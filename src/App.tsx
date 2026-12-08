@@ -1629,9 +1629,17 @@ function MatchEditor({
 					<label>
 						Địa chỉ sân
 						<input
+							type="text"
+							name="address"
+							placeholder={GROUP_PROFILE.address}
 							value={draft.address}
 							onChange={(e) => update("address", e.target.value)}
+							aria-describedby="match-address-help"
+							required
 						/>
+						<small id="match-address-help" className="field-help">
+							Mặc định: {GROUP_PROFILE.address}. Có thể đổi cho từng trận.
+						</small>
 					</label>
 					<div className="attendance-editor">
 						<div className="editor-section-heading">
