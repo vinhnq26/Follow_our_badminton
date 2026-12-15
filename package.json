@@ -27,6 +27,6 @@
     "@capacitor/cli": "^8.5.3",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "typescript": "latest"
+    "typescript": "7.0.2"
   }
 }
